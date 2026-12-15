@@ -1,11 +1,9 @@
 import styled, { keyframes } from "styled-components";
 
-export const CircularRotatingText = () => {
-  const text = "Best Interior Firm Since 2001 •";
-
+export const CircularRotatingText = ({ text }) => {
   return (
     <Container>
-      <RotatingCircularText>
+      <RotatingCircularText style={{ "--char-count": text.length + 1 }}>
         {text.split("").map((char, index) => (
           <Char
             key={index}
@@ -35,7 +33,6 @@ const Container = styled.section`
 `;
 
 const RotatingCircularText = styled.h1`
-  --char-count: 32;
   --radius: -3.5rem;
   --font-size: 1;
   --char-index: 0;

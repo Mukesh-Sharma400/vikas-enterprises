@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Slider from "react-slick";
 import styled from "styled-components";
+import { homePage } from "@/app/data/pages";
 import { services } from "@/app/data/site";
 
 export const Services = () => {
@@ -28,12 +29,7 @@ export const Services = () => {
     ],
   };
 
-  const sectionData = {
-    smallHeading: "Services",
-    heading: "Our Best Services",
-    description:
-      "Dive into the realm of excellence with our tailored services, meticulously crafted for every space and vision. Discover the unparalleled quality of our offerings.",
-  };
+  const sectionData = homePage.services;
 
   return (
     <DisplayWrapper>

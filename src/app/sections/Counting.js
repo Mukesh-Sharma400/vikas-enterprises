@@ -4,10 +4,9 @@ import CountUp from "react-countup";
 import styled from "styled-components";
 import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import { business, stats } from "@/app/data/site";
+import { stats } from "@/app/data/site";
 
 export const Counting = () => {
-  const currentYear = new Date().getFullYear();
   const [isVisible, setIsVisible] = useState(false);
   const { ref, inView } = useInView({
     threshold: 0.5,
@@ -15,11 +14,6 @@ export const Counting = () => {
   // Start at 0 on both server and client to avoid a hydration mismatch;
   // the real width is read after mount.
   const [screenWidth, setScreenWidth] = useState(0);
-
-  const sectionData = {
-    years: currentYear - business.foundedYear,
-    ...stats,
-  };
 
   useEffect(() => {
     if (inView) {
@@ -40,69 +34,30 @@ export const Counting = () => {
 
   return (
     <DisplayWrapper ref={ref}>
-      <ContentWrapper>
-        <CountValue data-aos={screenWidth < 600 ? "fade-left" : "fade-up"}>
-          {isVisible ? (
-            <CountUp start={0} end={sectionData.years} duration={5} />
-          ) : (
-            "0"
-          )}
-          +
-        </CountValue>
-        <Label>
-          Experience
-          <br />
-          Years
-        </Label>
-      </ContentWrapper>
-      <Divider />
-      <ContentWrapper>
-        <CountValue data-aos={screenWidth < 600 ? "fade-right" : "fade-up"}>
-          {isVisible ? (
-            <CountUp start={0} end={sectionData.projects} duration={5} />
-          ) : (
-            "0"
-          )}
-          +
-        </CountValue>
-        <Label>
-          Interior
-          <br />
-          Projects
-        </Label>
-      </ContentWrapper>
-      <Divider className="middle" />
-      <ContentWrapper>
-        <CountValue data-aos={screenWidth < 600 ? "fade-left" : "fade-up"}>
-          {isVisible ? (
-            <CountUp start={0} end={sectionData.reviews} duration={5} />
-          ) : (
-            "0"
-          )}
-          +
-        </CountValue>
-        <Label>
-          Positive
-          <br />
-          Reviews
-        </Label>
-      </ContentWrapper>
-      <Divider />
-      <ContentWrapper>
-        <CountValue data-aos={screenWidth < 600 ? "fade-right" : "fade-up"}>
-          {isVisible ? (
-            <CountUp start={0} end={sectionData.happyPercent} duration={5} />
-          ) : (
-            "0"
-          )}
-          %
-        </CountValue>
-        <Label>
-          Happy
-          <br />
-          Rate
-        </Label>
-      </ContentWrapper>
+      {stats.map(({ value, suffix, label }, index) => (
+        <React.Fragment key={index}>
+          {index > 0 && <Divider className={index === 2 ? "middle" : ""} />}
+          <ContentWrapper>
+            <CountValue
+              data-aos={
+                screenWidth >= 600
+                  ? "fade-up"
+                  : index % 2 === 0
+                    ? "fade-left"
+                    : "fade-right"
+              }
+            >
+              {isVisible ? <CountUp start={0} end={value} duration={5} /> : "0"}
+              {suffix}
+            </CountValue>
+            <Label>
+              {label[0]}
+              <br />
+              {label[1]}
+            </Label>
+          </ContentWrapper>
+        </React.Fragment>
+      ))}
     </DisplayWrapper>
   );
 };

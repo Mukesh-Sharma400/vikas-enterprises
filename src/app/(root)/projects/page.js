@@ -1,10 +1,10 @@
+import { projectsPage } from "@/app/data/pages";
 import { BaseLayout } from "@/app/components/BaseLayout";
 import { WorkInProgress } from "@/app/sections/WorkInProgress";
 
 export const metadata = {
-  title: "Projects",
-  description:
-    "Recent interior design and renovation projects by Vikas Enterprises across Navi Mumbai.",
+  title: projectsPage.title,
+  description: projectsPage.metaDescription,
   alternates: { canonical: "/projects" },
 };
 

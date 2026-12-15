@@ -1,10 +1,10 @@
+import { aboutUsPage } from "@/app/data/pages";
 import { BaseLayout } from "@/app/components/BaseLayout";
 import { WorkInProgress } from "@/app/sections/WorkInProgress";
 
 export const metadata = {
-  title: "About Us",
-  description:
-    "Learn about Vikas Enterprises, an interior design and renovation firm serving Navi Mumbai since 2001.",
+  title: aboutUsPage.title,
+  description: aboutUsPage.metaDescription,
   alternates: { canonical: "/about-us" },
 };
 

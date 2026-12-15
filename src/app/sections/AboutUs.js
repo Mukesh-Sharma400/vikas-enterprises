@@ -3,23 +3,18 @@
 import Image from "next/image";
 import { useState } from "react";
 import styled from "styled-components";
+import { homePage } from "@/app/data/pages";
 import { ContactPopup } from "@/app/components/ContactPopup";
-import aboutUsImage from "#/about-us.webp";
 
 export const AboutUs = () => {
   const [showContactPopup, setShowContactPopup] = useState(false);
 
-  const sectionData = {
-    smallHeading: "About Us",
-    heading: "Modernity paired with the beauty of simplicity.",
-    description:
-      "Vikas Enterprises is a team of skilled interior designers with a knack for seeing the world in a beautiful light. Our expertise allows us to transform spaces into captivating environments that reflect our unique style and perspective, delighting all who encounter our work.",
-  };
+  const sectionData = homePage.about;
 
   return (
     <>
       <DisplayWrapper>
-        <AboutUsImage src={aboutUsImage} alt="About Us" />
+        <AboutUsImage src={sectionData.image} alt={sectionData.smallHeading} />
         <ContentWrapper>
           <InnerContentWrapper data-aos="zoom-in-up" data-aos-delay="1000">
             <AboutUsHeading>{sectionData.smallHeading}</AboutUsHeading>

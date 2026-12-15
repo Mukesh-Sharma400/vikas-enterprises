@@ -1,6 +1,7 @@
 // Single source of truth for business details, navigation, services and stats.
 // Edit values here and every page/section that uses them updates together.
 
+import logo from "#/logo.webp";
 import turnkeyContractorImage from "#/turnkey-contractor.webp";
 import paintingWorkImage from "#/painting-work.webp";
 import civilWorkImage from "#/civil-work.webp";
@@ -14,6 +15,7 @@ import falseCeilingImage from "#/false-ceiling.webp";
 
 export const business = {
   name: "Vikas Enterprises",
+  logo,
   foundedYear: 2001,
   phone: "+919321048241",
   phoneDisplay: "+91 9321048241",
@@ -25,12 +27,45 @@ export const business = {
     "Vikas Enterprises, founded in 2001, has become a trusted leader in Navi Mumbai's renovation scene. We specialize in all aspects of interior decoration, from Ghansoli and beyond.",
 };
 
-// Homepage counters. Update these as the business grows.
-export const stats = {
-  projects: 100,
-  reviews: 30,
-  happyPercent: 97,
+// Search engine and link preview metadata
+export const seo = {
+  keywords: [
+    "interior design",
+    "interior designer Navi Mumbai",
+    "renovation",
+    "modular kitchen",
+    "false ceiling",
+    "turnkey contractor",
+    "Ghansoli",
+    "home decor",
+  ],
+  ogImage: {
+    url: "/assets/hero-background.webp",
+    width: 1920,
+    height: 1080,
+    type: "image/webp",
+    alt: "Vikas Enterprises interior design",
+  },
 };
+
+// Credited in the footer and page metadata
+export const developer = {
+  name: "Mukesh Sharma",
+  url: "https://mukesh-sharma.vercel.app",
+};
+
+// Homepage counters. Update these as the business grows.
+// `label` is shown on two lines.
+export const stats = [
+  {
+    value: new Date().getFullYear() - business.foundedYear,
+    suffix: "+",
+    label: ["Experience", "Years"],
+  },
+  { value: 100, suffix: "+", label: ["Interior", "Projects"] },
+  { value: 30, suffix: "+", label: ["Positive", "Reviews"] },
+  { value: 97, suffix: "%", label: ["Happy", "Rate"] },
+];
 
 // `dropdownWidth` is used by the tablet "All Pages" dropdown in the header.
 export const routes = [
@@ -44,7 +79,8 @@ export const routes = [
 export const socialLinks = [
   {
     className: "bi bi-whatsapp",
-    href: `https://wa.me/${business.phone}`,
+    // wa.me needs the number without the leading "+"
+    href: `https://wa.me/${business.phone.replace("+", "")}`,
     label: "WhatsApp",
   },
   {

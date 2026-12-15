@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import copy from "clipboard-copy";
 import styled from "styled-components";
+import { homePage } from "@/app/data/pages";
 import { Toast } from "@/app/components/Toast";
 import { business, socialLinks } from "@/app/data/site";
 import { useEffect, useRef, useState } from "react";
@@ -30,10 +31,13 @@ export const Hero = () => {
     window.location.href = telUrl;
   };
 
-  const handleCopyEmail = () => {
-    const emailToCopy = business.email;
-    copy(emailToCopy);
-    showToast("Email copied to clipboard");
+  const handleCopyEmail = async () => {
+    try {
+      await copy(business.email);
+      showToast("Email copied to clipboard");
+    } catch {
+      showToast("Couldn't copy the email address");
+    }
   };
 
   useEffect(() => {
@@ -56,11 +60,7 @@ export const Hero = () => {
     };
   }, []);
 
-  const sectionData = {
-    heading: "Elevating Spaces Crafting Dreams",
-    description:
-      "We specialize in transforming visions into reality. Explore our innovative interior and architectural work.",
-  };
+  const sectionData = homePage.hero;
 
   return (
     <DisplayWrapper>
@@ -82,7 +82,7 @@ export const Hero = () => {
             data-aos="zoom-out"
             data-aos-delay="1000"
           >
-            <CircularRotatingText />
+            <CircularRotatingText text={sectionData.badge} />
           </CircularRotatingTextWrapper>
           <Heading>{sectionData.heading}</Heading>
           <Description>{sectionData.description}</Description>
