@@ -2,22 +2,13 @@
 
 import Image from "next/image";
 import styled from "styled-components";
+import { homePage } from "@/app/data/pages";
 import { useRouter } from "next/navigation";
-import galleryLivingRoom from "#/gallery-living-room.webp";
-import galleryWardrobe from "#/gallery-wardrobe.webp";
-import galleryBedroom from "#/gallery-bedroom.webp";
-import galleryBedroomStorage from "#/gallery-bedroom-storage.webp";
-import galleryTvUnit from "#/gallery-tv-unit.webp";
 
 export const Gallery = () => {
   const router = useRouter();
 
-  const sectionData = {
-    smallHeading: "Gallery",
-    heading: "Take a Look at Our Recent Projects",
-    description:
-      "Explore a collection of our recent projects, each telling a unique story of creativity and craftsmanship. Immerse yourself in our visual showcase of innovation.",
-  };
+  const sectionData = homePage.gallery;
 
   return (
     <DisplayWrapper>
@@ -47,41 +38,11 @@ export const Gallery = () => {
         <Description>{sectionData.description}</Description>
       </SectionHeader>
       <GalleryWrapper>
-        <div className="Column1">
-          <GalleryImage
-            src={galleryLivingRoom}
-            alt="Living room with lounge seating and bookshelf"
-            data-aos="fade-up"
-          />
-        </div>
-        <div className="Column21">
-          <GalleryImage
-            src={galleryWardrobe}
-            alt="Bedroom with floor-to-ceiling wardrobe"
-            data-aos="fade-up"
-          />
-        </div>
-        <div className="Column22">
-          <GalleryImage
-            src={galleryTvUnit}
-            alt="Living room TV unit with open shelving"
-            data-aos="fade-up"
-          />
-        </div>
-        <div className="Column31">
-          <GalleryImage
-            src={galleryBedroom}
-            alt="Bedroom with upholstered headboard and wardrobe"
-            data-aos="fade-up"
-          />
-        </div>
-        <div className="Column32">
-          <GalleryImage
-            src={galleryBedroomStorage}
-            alt="Bedroom with overhead storage and curtains"
-            data-aos="fade-up"
-          />
-        </div>
+        {sectionData.images.map(({ area, image, alt }) => (
+          <div key={area} className={area}>
+            <GalleryImage src={image} alt={alt} data-aos="fade-up" />
+          </div>
+        ))}
       </GalleryWrapper>
     </DisplayWrapper>
   );

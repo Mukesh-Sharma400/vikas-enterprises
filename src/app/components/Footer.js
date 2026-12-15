@@ -6,13 +6,15 @@ import { ContactPopup } from "./ContactPopup";
 import {
   business,
   contactLinks,
+  developer,
   routes,
   services,
   socialLinks,
 } from "@/app/data/site";
-import logo from "#/logo.webp";
+import { footer } from "@/app/data/pages";
 
 export const Footer = () => {
+  const [firstWord, ...otherWords] = business.name.split(" ");
   const currentYear = new Date().getFullYear();
   const [showContactPopup, setShowContactPopup] = useState(false);
 
@@ -20,7 +22,7 @@ export const Footer = () => {
     <DisplayWrapper>
       <ColumnsWrapper>
         <ContactColumn>
-          <ContactSentence>Ready To Build Your Dream Home?</ContactSentence>
+          <ContactSentence>{footer.contactHeading}</ContactSentence>
           <ContactBtn
             data-aos="fade-right"
             onClick={() => setShowContactPopup(true)}
@@ -29,7 +31,7 @@ export const Footer = () => {
           </ContactBtn>
         </ContactColumn>
         <ServicesColumn>
-          <SectionHeading>Services</SectionHeading>
+          <SectionHeading>{footer.servicesHeading}</SectionHeading>
           <ServicesWrapper>
             {services.map((service, index) => (
               <Service key={index} data-aos="fade-up">
@@ -39,7 +41,7 @@ export const Footer = () => {
           </ServicesWrapper>
         </ServicesColumn>
         <PagesColumn>
-          <SectionHeading>Pages</SectionHeading>
+          <SectionHeading>{footer.pagesHeading}</SectionHeading>
           <PagesWrapper>
             {routes.map((page, index) => (
               <Page key={index} href={page.path} data-aos="fade-up">
@@ -52,11 +54,11 @@ export const Footer = () => {
       <ColumnsWrapper>
         <NameColumn>
           <LogoNameWrapper href="/">
-            <Logo src={logo} alt="Vikas Enterprises" />
+            <Logo src={business.logo} alt={business.name} />
             <Name data-aos="fade-right">
-              Vikas
+              {firstWord}
               <br />
-              Enterprises
+              {otherWords.join(" ")}
             </Name>
           </LogoNameWrapper>
           <Description>{business.description}</Description>
@@ -101,14 +103,14 @@ export const Footer = () => {
       <BottomWrapper>
         <LeftSide>
           <p>
-            © {currentYear} <span>Vikas Enterprises</span>. All rights reserved.
+            © {currentYear} <span>{business.name}</span>. All rights reserved.
           </p>
         </LeftSide>
         <RightSide>
           <p>
             Designed and Developed by{" "}
-            <a href="https://mukesh-sharma.vercel.app" target="_blank">
-              Mukesh Sharma
+            <a href={developer.url} target="_blank">
+              {developer.name}
             </a>
           </p>
         </RightSide>

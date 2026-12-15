@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import { workInProgress } from "@/app/data/pages";
 import { useRouter } from "next/navigation";
 
 export const WorkInProgress = () => {
@@ -9,7 +10,7 @@ export const WorkInProgress = () => {
   return (
     <DisplayWrapper>
       <ContentWrapper data-aos="fade-up">
-        <Message>Page Is Under Development</Message>
+        <Message>{workInProgress.message}</Message>
         <HomeButton onClick={() => router.push("/")}>Go to Home</HomeButton>
       </ContentWrapper>
     </DisplayWrapper>

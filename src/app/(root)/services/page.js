@@ -1,9 +1,9 @@
+import { servicesPage } from "@/app/data/pages";
 import { ServicesContent } from "./ServicesContent";
 
 export const metadata = {
-  title: "Services",
-  description:
-    "Interior designing, civil work, tiling & flooring, electrical, fabrication, painting, false ceiling, carpentry, modular kitchens and turnkey contracting in Navi Mumbai.",
+  title: servicesPage.title,
+  description: servicesPage.metaDescription,
   alternates: { canonical: "/services" },
 };
 

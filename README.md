@@ -54,6 +54,7 @@ src/app/
 ├── components/         Header, footer, menu, contact popup, toast, ...
 ├── sections/           Home page sections (hero, counters, about, services, gallery)
 ├── data/site.js        Business details, navigation, services and stats
+├── data/pages.js       Page titles, headings and body text
 ├── colors.js           Colour and shadow tokens (theme.colors / theme.shadows)
 ├── layout.js           Root layout and site-wide SEO metadata
 ├── sitemap.js          Generates /sitemap.xml
@@ -62,7 +63,7 @@ src/app/
 
 ### Updating content
 
-Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services, and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates.
+Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services, and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates. Page titles, headings, body text and the homepage gallery images are in **`src/app/data/pages.js`**.
 
 ## Credits
 

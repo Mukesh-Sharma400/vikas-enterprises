@@ -2,10 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
 import { usePathname } from "next/navigation";
-import { routes } from "@/app/data/site";
+import { business, routes } from "@/app/data/site";
 import { MenuDropdown } from "./MenuDropdown";
 import { ContactPopup } from "./ContactPopup";
-import logo from "#/logo.webp";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export const Header = () => {
@@ -128,9 +127,9 @@ export const Header = () => {
             </PagesDropdownWrapper>
           </RoutesWrapper>
           <LogoNameWrapper href="/">
-            <Logo src={logo} alt="Vikas Enterprises" />
+            <Logo src={business.logo} alt={business.name} />
             <Name data-aos="fade-right" data-aos-delay="500">
-              Vikas Enterprises
+              {business.name}
             </Name>
           </LogoNameWrapper>
           <ButtonsWrapper>

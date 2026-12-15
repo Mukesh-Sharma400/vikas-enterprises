@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import emailjs from "@emailjs/browser";
 import { Toast } from "@/app/components/Toast";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 // Configured via environment variables (see .env.example)
 const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -10,23 +10,19 @@ const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 export const ContactPopup = ({ handleClose }) => {
   const form = useRef();
+  const fieldId = useId();
   const timeoutRef = useRef(null);
+  const isClosingRef = useRef(false);
   const [opacity, setOpacity] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [toast, setToast] = useState({ visible: false, message: "" });
 
-  const closePopup = () => {
-    setTimeout(() => {
-      handleClose();
-    }, 1000);
+  // Fades the popup out, then unmounts it after `delay` ms
+  const closePopup = (delay = 1000) => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
     setOpacity(false);
-  };
-
-  const closePopupAfterSend = () => {
-    setTimeout(() => {
-      handleClose();
-    }, 3000);
-    setOpacity(false);
+    setTimeout(handleClose, delay);
   };
 
   const showToast = (message) => {
@@ -116,7 +112,8 @@ export const ContactPopup = ({ handleClose }) => {
         () => {
           showToast("Message sent, Thank you for contacting!");
           formEl.reset();
-          closePopupAfterSend();
+          // Stay mounted until the "Message sent" toast has gone
+          closePopup(2500);
         },
         () => {
           showToast("Oops something went wrong, please try again");
@@ -129,6 +126,14 @@ export const ContactPopup = ({ handleClose }) => {
     setOpacity(true);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closePopup();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  });
+
   return (
     <>
       <ToastWrapper $showToast={toast.visible}>
@@ -136,14 +141,15 @@ export const ContactPopup = ({ handleClose }) => {
       </ToastWrapper>
       <PopupOverlay $opacity={opacity}>
         <PopupContainer $opacity={opacity}>
-          <CloseBtn onClick={closePopup}>
+          <CloseBtn onClick={() => closePopup()}>
             <i className="bi bi-x-circle-fill"></i>
           </CloseBtn>
           <ContactForm ref={form} onSubmit={handleSendMessage}>
             <FieldContainer>
-              <Label>Your Full Name</Label>
+              <Label htmlFor={`${fieldId}-from_name`}>Your Full Name</Label>
               <TextBox
                 placeholder="John Doe"
+                id={`${fieldId}-from_name`}
                 name="from_name"
                 autoComplete="name"
                 required
@@ -151,32 +157,37 @@ export const ContactPopup = ({ handleClose }) => {
             </FieldContainer>
             <EmailPhoneWrapper>
               <FieldContainer>
-                <Label>Your Email</Label>
+                <Label htmlFor={`${fieldId}-from_email`}>Your Email</Label>
                 <TextBox
                   type="email"
                   inputMode="email"
                   autoComplete="email"
                   placeholder="john.doe@gmail.com"
+                  id={`${fieldId}-from_email`}
                   name="from_email"
                   required
                 />
               </FieldContainer>
               <FieldContainer>
-                <Label>Your Phone Number</Label>
+                <Label htmlFor={`${fieldId}-phone_number`}>
+                  Your Phone Number
+                </Label>
                 <TextBox
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
                   placeholder="98765 43210"
+                  id={`${fieldId}-phone_number`}
                   name="phone_number"
                   required
                 />
               </FieldContainer>
             </EmailPhoneWrapper>
             <FieldContainer>
-              <Label>Your Message</Label>
+              <Label htmlFor={`${fieldId}-message`}>Your Message</Label>
               <TextArea
                 placeholder="Type your message here..."
+                id={`${fieldId}-message`}
                 name="message"
                 required
               />
@@ -215,6 +226,9 @@ const PopupOverlay = styled.div`
   cursor: default;
   background-color: ${({ theme }) => theme.colors.overlay};
   backdrop-filter: blur(2px);
+  /* Once faded out, let clicks and focus through to the page */
+  visibility: ${(props) => (props.$opacity === false ? "hidden" : "visible")};
+  pointer-events: ${(props) => (props.$opacity === false ? "none" : "auto")};
   opacity: ${(props) => (props.$opacity === false ? 0 : 1)};
   transition: all 0.5s ease-in-out;
 `;
