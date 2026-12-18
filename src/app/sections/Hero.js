@@ -1,319 +1,314 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import copy from "clipboard-copy";
 import styled from "styled-components";
 import { homePage } from "@/app/data/pages";
-import { Toast } from "@/app/components/Toast";
-import { business, socialLinks } from "@/app/data/site";
-import { useEffect, useRef, useState } from "react";
+import { business, services, stats } from "@/app/data/site";
+import { useContact } from "@/app/components/ContactProvider";
 import { CircularRotatingText } from "@/app/components/CircularRotatingText";
+import { Button, ButtonAnchor, Container, IconChip } from "@/app/components/ui";
 import heroBackground from "#/hero-background.webp";
 
 export const Hero = () => {
-  const timeoutRef = useRef(null);
-  const socialLinksRef = useRef(null);
-  const [toast, setToast] = useState({ visible: false, message: "" });
-
-  const showToast = (message) => {
-    setToast({ visible: true, message });
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-    timeoutRef.current = setTimeout(() => {
-      setToast({ visible: false, message: "" });
-    }, 3000);
-  };
-
-  const handleOpenDialer = () => {
-    const telUrl = `tel:${business.phone}`;
-    window.location.href = telUrl;
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await copy(business.email);
-      showToast("Email copied to clipboard");
-    } catch {
-      showToast("Couldn't copy the email address");
-    }
-  };
-
-  useEffect(() => {
-    // Load Bootstrap's Tooltip from the npm package instead of relying on the
-    // CDN script having set window.bootstrap before this effect runs.
-    let cancelled = false;
-    let tooltipList = [];
-
-    import("bootstrap/dist/js/bootstrap.bundle.min.js").then(({ Tooltip }) => {
-      if (cancelled || !socialLinksRef.current) return;
-      tooltipList = Array.from(
-        socialLinksRef.current.querySelectorAll('[data-bs-toggle="tooltip"]'),
-      ).map((el) => Tooltip.getOrCreateInstance(el));
-    });
-
-    // Dispose tooltips on unmount so none are left stuck on screen
-    return () => {
-      cancelled = true;
-      tooltipList.forEach((tooltip) => tooltip.dispose());
-    };
-  }, []);
-
+  const { openContact } = useContact();
   const sectionData = homePage.hero;
 
+  // "25+ Years", "100+ Projects" and the number of services
+  const proof = [
+    ...stats.slice(0, 2).map((stat) => ({
+      value: `${stat.value}${stat.suffix}`,
+      label: stat.label.join(" "),
+    })),
+    { value: services.length, label: "Services under one roof" },
+  ];
+
   return (
-    <DisplayWrapper>
-      <ToastWrapper $showToast={toast.visible}>
-        <Toast message={toast.message} />
-      </ToastWrapper>
-      <BackgroundImageWrapper>
-        <BackgroundImage
-          src={heroBackground}
-          alt=""
-          priority
-          sizes="100vw"
-          placeholder="blur"
-        />
-      </BackgroundImageWrapper>
-      <ContentWrapper>
-        <InnerContentWrapper data-aos="fade-up">
-          <CircularRotatingTextWrapper
-            data-aos="zoom-out"
-            data-aos-delay="1000"
-          >
-            <CircularRotatingText text={sectionData.badge} />
-          </CircularRotatingTextWrapper>
-          <Heading>{sectionData.heading}</Heading>
-          <Description>{sectionData.description}</Description>
-          <ButtonsWrapper>
-            <PrimaryBtn onClick={handleOpenDialer}>Call Now</PrimaryBtn>
-            <SecondaryBtn onClick={handleCopyEmail}>Copy Email</SecondaryBtn>
-          </ButtonsWrapper>
-          <SocialLinksWrapper ref={socialLinksRef}>
-            {socialLinks.map((link, index) => (
-              <SocialLink
-                key={index}
-                className={link.className}
-                href={link.href}
-                target="_blank"
-                data-bs-toggle="tooltip"
-                data-bs-title={link.label}
-                data-bs-custom-class="custom-tooltip"
-                aria-label={link.label}
-              ></SocialLink>
+    <Wrapper>
+      <Grid>
+        <Copy>
+          <Pill data-aos="fade-up">
+            <span aria-hidden="true" />
+            {sectionData.eyebrow}
+          </Pill>
+          <Heading data-aos="fade-up" data-aos-delay="80">
+            {sectionData.heading} <em>{sectionData.headingAccent}</em>
+          </Heading>
+          <Description data-aos="fade-up" data-aos-delay="160">
+            {sectionData.description}
+          </Description>
+          <Buttons data-aos="fade-up" data-aos-delay="240">
+            <Button onClick={() => openContact()}>
+              Get a Free Quote{" "}
+              <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Button>
+            <ButtonAnchor $variant="ghost" href={`tel:${business.phone}`}>
+              <i className="bi bi-telephone-fill" aria-hidden="true" />
+              {business.phoneDisplay}
+            </ButtonAnchor>
+          </Buttons>
+          <Proof data-aos="fade-up" data-aos-delay="320">
+            {proof.map((item) => (
+              <div key={item.label}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
             ))}
-          </SocialLinksWrapper>
-        </InnerContentWrapper>
-      </ContentWrapper>
-    </DisplayWrapper>
+          </Proof>
+        </Copy>
+
+        <Visual data-aos="fade-left" data-aos-delay="150">
+          <ImageFrame>
+            <HeroImage
+              src={heroBackground}
+              alt={sectionData.imageAlt}
+              priority
+              fill
+              sizes="(max-width: 960px) 100vw, 50vw"
+              placeholder="blur"
+            />
+          </ImageFrame>
+          <Badge>
+            <CircularRotatingText text={sectionData.badge}>
+              <i className="bi bi-house-heart-fill" />
+            </CircularRotatingText>
+          </Badge>
+          <FloatingCard>
+            <IconChip $size={44}>
+              <i className="bi bi-key" aria-hidden="true" />
+            </IconChip>
+            <div>
+              <strong>{sectionData.highlight.title}</strong>
+              <span>{sectionData.highlight.text}</span>
+            </div>
+          </FloatingCard>
+        </Visual>
+      </Grid>
+    </Wrapper>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  height: 100vh;
-  max-height: 850px;
+const Wrapper = styled.section`
   position: relative;
-  transition: all 0.5s ease-in-out;
-`;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 64px) 0 clamp(48px, 6vw, 80px);
 
-const ToastWrapper = styled.div`
-  position: fixed;
-  top: ${(props) => (props.$showToast ? "10%" : "-20%")};
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  transition: all 0.5s ease-in-out;
-`;
-
-const BackgroundImageWrapper = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  transition: all 0.5s ease-in-out;
-`;
-
-const BackgroundImage = styled(Image)`
-  width: 100%;
-  height: 100vh;
-  max-height: 850px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    object-fit: cover;
+  /* Soft brand glow behind the image */
+  &::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(32, 124, 242, 0.14),
+      transparent
+    );
+    pointer-events: none;
   }
 `;
 
-const ContentWrapper = styled.div`
-  width: 90%;
-  max-width: 90%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
+const Grid = styled(Container)`
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 16px;
-  transition: all 0.5s ease-in-out;
+  gap: clamp(40px, 6vw, 80px);
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-const InnerContentWrapper = styled.div`
-  position: relative;
-  width: fit-content;
+const Copy = styled.div`
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+`;
+
+const Pill = styled.p`
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 16px;
-  transition: all 0.5s ease-in-out;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+  border-radius: ${({ theme }) => theme.radii.pill};
+  font-size: 14px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.ink};
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  box-shadow: ${({ theme }) => theme.shadows.sm};
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.primary};
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.primarySoft};
+  }
 `;
 
 const Heading = styled.h1`
-  font-size: 60px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  filter: ${({ theme }) => theme.shadows.dropLg};
-  transition: all 0.5s ease-in-out;
+  font-size: clamp(42px, 5.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 
-  @media (max-width: 1200px) {
-    font-size: 55px;
-  }
-  @media (max-width: 1050px) {
-    font-size: 50px;
-  }
-  @media (max-width: 950px) {
-    font-size: 45px;
-  }
-  @media (max-width: 900px) {
-    font-size: 42.5px;
-  }
-  @media (max-width: 850px) {
-    font-size: 40px;
-  }
-  @media (max-width: 768px) {
-    font-size: 35px;
-  }
-  @media (max-width: 700px) {
-    max-width: 450px;
+  em {
+    display: block;
+    font-style: italic;
+    color: ${({ theme }) => theme.colors.primary};
   }
 `;
 
 const Description = styled.p`
-  font-size: 20px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  filter: ${({ theme }) => theme.shadows.dropSm};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1050px) {
-    max-width: 500px;
-    font-size: 18px;
-  }
-  @media (max-width: 768px) {
-    max-width: 400px;
-    font-size: 15px;
-  }
+  max-width: 52ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
+  color: ${({ theme }) => theme.colors.muted};
 `;
 
-const ButtonsWrapper = styled.div`
+const Buttons = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
 
-  @media (max-width: 426px) {
-    gap: 1rem;
+  @media (max-width: 480px) {
+    width: 100%;
+    flex-direction: column;
+    & > * {
+      width: 100%;
+    }
   }
 `;
 
-const PrimaryBtn = styled.button`
-  font-size: 20px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  background-color: ${({ theme }) => theme.colors.primary};
-  border-radius: 40px;
-  width: 180px;
-  min-width: 180px;
-  height: 50px;
-  filter: ${({ theme }) => theme.shadows.dropSm};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 150px;
-    min-width: 150px;
-    height: 45px;
-    font-size: 18px;
-  }
-`;
-
-const SecondaryBtn = styled.button`
-  font-size: 20px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary};
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  border-radius: 40px;
-  width: 180px;
-  min-width: 180px;
-  height: 50px;
-  filter: ${({ theme }) => theme.shadows.dropSm};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 150px;
-    min-width: 150px;
-    height: 45px;
-    font-size: 18px;
-  }
-`;
-
-const SocialLinksWrapper = styled.div`
+const Proof = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  transition: all 0.5s ease-in-out;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+
+  div {
+    display: flex;
+    flex-direction: column;
+    padding: 0 clamp(16px, 3vw, 36px);
+    border-left: 1px solid ${({ theme }) => theme.colors.line};
+  }
+  div:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: clamp(28px, 3.4vw, 38px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: ${({ theme }) => theme.colors.ink};
+  }
+
+  span {
+    font-size: 14px;
+    line-height: 1.35;
+    color: ${({ theme }) => theme.colors.muted};
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(3, 1fr);
+
+    div {
+      padding: 0 12px;
+    }
+    span {
+      font-size: 12px;
+    }
+  }
 `;
 
-const SocialLink = styled(Link)`
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 25px;
-  border-radius: 50%;
-  color: ${({ theme }) => theme.colors.primary};
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  filter: ${({ theme }) => theme.shadows.dropSm};
-  transition: all 0.5s ease-in-out;
+const Visual = styled.div`
+  position: relative;
+  padding: 0 0 32px 0;
+
+  @media (max-width: 960px) {
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
 `;
 
-const CircularRotatingTextWrapper = styled.div`
+const ImageFrame = styled.div`
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  border-radius: ${({ theme }) => theme.radii.xl};
+  overflow: hidden;
+  box-shadow: ${({ theme }) => theme.shadows.lg};
+
+  @media (max-width: 960px) {
+    aspect-ratio: 4 / 3;
+  }
+`;
+
+const HeroImage = styled(Image)`
+  object-fit: cover;
+  object-position: 46% 88%;
+`;
+
+const Badge = styled.div`
   position: absolute;
-  top: 40px;
-  right: 20px;
-  transition: all 0.5s ease-in-out;
+  top: -20px;
+  left: -36px;
 
-  @media (max-width: 700px) {
-    right: 60px;
+  @media (max-width: 1100px) {
+    left: -16px;
   }
-  @media (max-width: 650px) {
-    right: 65px;
+  @media (max-width: 960px) {
+    top: -24px;
+    left: auto;
+    right: 16px;
   }
-  @media (max-width: 600px) {
-    right: 70px;
+`;
+
+const FloatingCard = styled.div`
+  position: absolute;
+  left: -32px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 320px;
+  padding: 16px 20px 16px 16px;
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  box-shadow: ${({ theme }) => theme.shadows.lg};
+
+  div {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
   }
-  @media (max-width: 450px) {
-    right: 75px;
+  strong {
+    font-size: 16px;
+    color: ${({ theme }) => theme.colors.ink};
   }
-  @media (max-width: 400px) {
-    right: 80px;
+  span {
+    font-size: 14px;
+    color: ${({ theme }) => theme.colors.muted};
+  }
+
+  @media (max-width: 1100px) {
+    left: 16px;
+  }
+  @media (max-width: 480px) {
+    left: 12px;
+    right: 12px;
+    max-width: none;
   }
 `;

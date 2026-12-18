@@ -1,27 +1,29 @@
 import styled from "styled-components";
 
 export const Toast = ({ message }) => {
-  return <DisplayWrapper>{message}</DisplayWrapper>;
+  return (
+    <DisplayWrapper>
+      <i className="bi bi-info-circle-fill" aria-hidden="true" />
+      {message}
+    </DisplayWrapper>
+  );
 };
 
 const DisplayWrapper = styled.div`
-  width: 400px;
-  height: 50px;
-  border-radius: 10px;
-  font-size: 16px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: ${({ theme }) => theme.colors.primary};
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  box-shadow: ${({ theme }) => theme.shadows.glass};
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid ${({ theme }) => theme.colors.glassBorder};
-  transition: all 0.5s ease-in-out;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  border-radius: ${({ theme }) => theme.radii.pill};
+  font-size: 15px;
+  font-weight: 500;
+  color: ${({ theme }) => theme.colors.onDark};
+  background: ${({ theme }) => theme.colors.ink};
+  box-shadow: ${({ theme }) => theme.shadows.lg};
 
-  @media (max-width: 400px) {
-    width: 300px;
-    font-size: 14px;
+  i {
+    color: ${({ theme }) => theme.colors.primaryBright};
   }
 `;

@@ -1,12 +1,22 @@
-import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 import "./globals.css";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "./providers";
 import { business, developer, seo } from "@/app/data/site";
 import { Analytics } from "@vercel/analytics/react";
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const siteUrl = business.siteUrl;
 const siteTitle = business.name;
@@ -21,6 +31,7 @@ export const metadata = {
   description: siteDescription,
   keywords: seo.keywords,
   authors: [developer],
+  creator: developer.name,
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -38,9 +49,13 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  themeColor: "#f6f4ef",
+};
+
 export default function Layout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body>
         <Providers>{children}</Providers>
         <Analytics />

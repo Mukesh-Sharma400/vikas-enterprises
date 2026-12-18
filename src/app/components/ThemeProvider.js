@@ -4,9 +4,9 @@ import {
   createGlobalStyle,
   ThemeProvider as StyledThemeProvider,
 } from "styled-components";
-import { colors, cssVariables, shadows } from "@/app/colors";
+import { colors, cssVariables, radii, shadows } from "@/app/colors";
 
-const theme = { colors, shadows };
+const theme = { colors, shadows, radii };
 
 // Makes the colour tokens available to globals.css as CSS variables
 const CssVariables = createGlobalStyle`

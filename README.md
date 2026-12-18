@@ -7,9 +7,9 @@ Website for **Vikas Enterprises**, an interior design and renovation firm servin
 ## Tech Stack
 
 - [Next.js 14](https://nextjs.org/) (App Router) with React 18
-- [styled-components](https://styled-components.com/) and Bootstrap 5 / Bootstrap Icons
+- [styled-components](https://styled-components.com/) and Bootstrap Icons, with Fraunces and Plus Jakarta Sans via `next/font`
 - [EmailJS](https://www.emailjs.com/) for the contact form
-- AOS (scroll animations), react-slick (services carousel), react-countup
+- AOS (scroll animations), react-countup
 - Deployed on [Vercel](https://vercel.com/) with Vercel Analytics
 
 ## Getting Started
@@ -51,11 +51,11 @@ These values are visible in the browser by design. Restrict the allowed domains 
 public/assets/          Images (WebP)
 src/app/
 ├── (root)/             Pages: home, services, projects, gallery, about-us
-├── components/         Header, footer, menu, contact popup, toast, ...
-├── sections/           Home page sections (hero, counters, about, services, gallery)
+├── components/         Header (with services menu), footer, contact popup, shared UI (ui.js)
+├── sections/           Page sections (hero, services strip and grid, process, about, gallery, call to action)
 ├── data/site.js        Business details, navigation, services and stats
 ├── data/pages.js       Page titles, headings and body text
-├── colors.js           Colour and shadow tokens (theme.colors / theme.shadows)
+├── colors.js           Colour, shadow and radius tokens (theme.colors / shadows / radii)
 ├── layout.js           Root layout and site-wide SEO metadata
 ├── sitemap.js          Generates /sitemap.xml
 └── robots.js           Generates /robots.txt
@@ -63,7 +63,7 @@ src/app/
 
 ### Updating content
 
-Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services, and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates. Page titles, headings, body text and the homepage gallery images are in **`src/app/data/pages.js`**.
+Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services (name, icon, image, description and what each includes), and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates. Page titles, headings, body text and the homepage gallery images are in **`src/app/data/pages.js`**.
 
 ## Credits
 

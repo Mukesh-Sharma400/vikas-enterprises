@@ -1,8 +1,10 @@
 import { Hero } from "@/app/sections/Hero";
+import { ServicesMarquee } from "@/app/sections/ServicesMarquee";
+import { Services } from "@/app/sections/Services";
+import { Process } from "@/app/sections/Process";
 import { AboutUs } from "@/app/sections/AboutUs";
 import { Gallery } from "@/app/sections/Gallery";
-import { Counting } from "@/app/sections/Counting";
-import { Services } from "@/app/sections/Services";
+import { CallToAction } from "@/app/sections/CallToAction";
 import { BaseLayout } from "@/app/components/BaseLayout";
 
 export const metadata = {
@@ -13,10 +15,12 @@ export default function Home() {
   return (
     <BaseLayout>
       <Hero />
-      <Counting />
-      <AboutUs />
+      <ServicesMarquee />
       <Services />
+      <Process />
+      <AboutUs />
       <Gallery />
+      <CallToAction />
     </BaseLayout>
   );
 }
