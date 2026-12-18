@@ -103,3 +103,14 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* AOS starts "fade-left" and "fade-right" elements 100px to the side. On
+   phones and tablets that pushes them past the screen edge until they animate
+   in, which lets the page scroll sideways, so they fade up there instead.
+   (Beats AOS's own starting position; the animated state still wins.) */
+@media (max-width: 1024px) {
+  html [data-aos="fade-left"],
+  html [data-aos="fade-right"] {
+    transform: translate3d(0, 100px, 0);
+  }
+}
