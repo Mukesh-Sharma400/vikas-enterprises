@@ -2,12 +2,8 @@
 // Business details, navigation, services and stats live in site.js.
 
 import aboutUsImage from "#/about-us.webp";
-import galleryLivingRoom from "#/gallery-living-room.webp";
-import galleryWardrobe from "#/gallery-wardrobe.webp";
-import galleryBedroom from "#/gallery-bedroom.webp";
-import galleryBedroomStorage from "#/gallery-bedroom-storage.webp";
-import galleryTvUnit from "#/gallery-tv-unit.webp";
 import { business } from "./site";
+import { photos } from "./gallery";
 
 const servicesDescription =
   "Dive into the realm of excellence with our tailored services, meticulously crafted for every space and vision. Discover the unparalleled quality of our offerings.";
@@ -106,31 +102,11 @@ export const homePage = {
       "Explore a collection of our recent projects, each telling a unique story of creativity and craftsmanship. Immerse yourself in our visual showcase of innovation.",
     // `area` is the image's position in the gallery grid (see Gallery.js)
     images: [
-      {
-        area: "Column1",
-        image: galleryLivingRoom,
-        alt: "Living room with lounge seating and bookshelf",
-      },
-      {
-        area: "Column21",
-        image: galleryWardrobe,
-        alt: "Bedroom with floor-to-ceiling wardrobe",
-      },
-      {
-        area: "Column22",
-        image: galleryTvUnit,
-        alt: "Living room TV unit with open shelving",
-      },
-      {
-        area: "Column31",
-        image: galleryBedroom,
-        alt: "Bedroom with upholstered headboard and wardrobe",
-      },
-      {
-        area: "Column32",
-        image: galleryBedroomStorage,
-        alt: "Bedroom with overhead storage and curtains",
-      },
+      { area: "Column1", ...photos.livingRoom },
+      { area: "Column21", ...photos.wardrobe },
+      { area: "Column22", ...photos.tvUnit },
+      { area: "Column31", ...photos.bedroom },
+      { area: "Column32", ...photos.bedroomStorage },
     ],
   },
 };
@@ -153,12 +129,40 @@ export const projectsPage = {
 export const galleryPage = {
   title: "Gallery",
   metaDescription:
-    "Photos of interiors, kitchens, ceilings and renovations completed by Vikas Enterprises in Navi Mumbai.",
+    "Photos of living rooms, bedrooms, kitchens, bathrooms, ceilings and offices designed and built by Vikas Enterprises in Navi Mumbai.",
+  heading: "Gallery",
+  description:
+    "A look at spaces we've designed and built: homes and offices, from living rooms and kitchens to wardrobes, ceilings and bathrooms.",
 };
 
 export const aboutUsPage = {
   title: "About Us",
   metaDescription: `Learn about Vikas Enterprises, an interior design and renovation firm serving Navi Mumbai since ${business.foundedYear}.`,
+  heading: "About Us",
+  description: `An interiors and renovation firm from Ghansoli, building homes and offices across Navi Mumbai since ${business.foundedYear}.`,
+  // Opening card, in place of a founder profile
+  intro: {
+    smallHeading: `Est. ${business.foundedYear} · ${business.address}`,
+    heading: "One team for every part of your renovation",
+    description: `${business.description} Today our designers, civil teams, electricians, carpenters and finishers work together, so your project has one plan, one quote and one point of contact.`,
+  },
+  story: {
+    smallHeading: "Our Story",
+    heading: "How we started",
+    description: `Vikas Enterprises was founded in ${business.foundedYear} in Ghansoli, Navi Mumbai. Over the years we have grown from renovation work into a complete interiors and turnkey contracting firm, bringing every trade a home or office needs under one roof.`,
+    photo: photos.livingRoom,
+  },
+  mission: {
+    smallHeading: "What We Want To Achieve",
+    heading: "Our mission",
+    description:
+      "To make renovation simple and stress-free: a clear estimate, quality materials and skilled workmanship, delivered by one accountable team. Every space we work on should feel like it was made for the people who use it.",
+    photo: photos.bedroom,
+  },
+  highlights: {
+    smallHeading: "Why Choose Us",
+    heading: "What working with us is like",
+  },
 };
 
 export const workInProgress = {

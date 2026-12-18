@@ -51,10 +51,11 @@ These values are visible in the browser by design. Restrict the allowed domains 
 public/assets/          Images (WebP)
 src/app/
 ├── (root)/             Pages: home, services, projects, gallery, about-us
-├── components/         Header (with services menu), footer, contact popup, shared UI (ui.js)
+├── components/         Header (with services menu), footer, page header, contact popup, shared UI (ui.js)
 ├── sections/           Page sections (hero, services strip and grid, process, about, gallery, call to action)
 ├── data/site.js        Business details, navigation, services and stats
 ├── data/pages.js       Page titles, headings and body text
+├── data/gallery.js     Gallery photos, with alt text and room
 ├── colors.js           Colour, shadow and radius tokens (theme.colors / shadows / radii)
 ├── layout.js           Root layout and site-wide SEO metadata
 ├── sitemap.js          Generates /sitemap.xml
@@ -63,7 +64,7 @@ src/app/
 
 ### Updating content
 
-Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services (name, icon, image, description and what each includes), and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates. Page titles, headings, body text and the homepage gallery images are in **`src/app/data/pages.js`**.
+Most content lives in **`src/app/data/site.js`**: phone, email, address, social links, navigation, the list of services (name, icon, image, description and what each includes), and the homepage counters (projects, reviews, happy rate). Edit it there and every page that uses it updates. Page titles, headings and body text are in **`src/app/data/pages.js`**. Gallery photos are listed in **`src/app/data/gallery.js`**: add a photo there and it appears on the Gallery page, with its room as a filter.
 
 ## Credits
 
