@@ -1,93 +1,110 @@
 "use client";
 
+import Link from "next/link";
 import styled from "styled-components";
 import { workInProgress } from "@/app/data/pages";
-import { useRouter } from "next/navigation";
+import { services } from "@/app/data/site";
+import { useContact } from "@/app/components/ContactProvider";
+import {
+  Button,
+  ButtonLink,
+  Container,
+  Eyebrow,
+  Lead,
+  SectionTitle,
+} from "@/app/components/ui";
 
 export const WorkInProgress = () => {
-  const router = useRouter();
+  const { openContact } = useContact();
 
   return (
-    <DisplayWrapper>
-      <ContentWrapper data-aos="fade-up">
-        <Message>{workInProgress.message}</Message>
-        <HomeButton onClick={() => router.push("/")}>Go to Home</HomeButton>
-      </ContentWrapper>
-    </DisplayWrapper>
+    <Wrapper>
+      <Container>
+        <Card data-aos="fade-up">
+          <Eyebrow>Coming soon</Eyebrow>
+          <SectionTitle as="h1">{workInProgress.message}</SectionTitle>
+          <Lead>{workInProgress.description}</Lead>
+          <Buttons>
+            <ButtonLink href="/services">
+              Explore services{" "}
+              <i className="bi bi-arrow-right" aria-hidden="true" />
+            </ButtonLink>
+            <Button $variant="ghost" onClick={() => openContact()}>
+              Get a free quote
+            </Button>
+          </Buttons>
+          <Services>
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services#${service.slug}`}>
+                  <i className={`bi ${service.icon}`} aria-hidden="true" />
+                  {service.name}
+                </Link>
+              </li>
+            ))}
+          </Services>
+        </Card>
+      </Container>
+    </Wrapper>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  height: 100vh;
-  max-height: 850px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url("/assets/under-construction.svg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
-  transition: all 0.5s ease-in-out;
+const Wrapper = styled.section`
+  padding: clamp(48px, 8vw, 104px) 0;
 `;
 
-const ContentWrapper = styled.div`
-  width: 100%;
-  height: 100%;
+const Card = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: center;
+  gap: 18px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 56px);
+  text-align: center;
+  border-radius: ${({ theme }) => theme.radii.xl};
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+
+  ${Lead} {
+    margin: 0 auto;
+  }
+`;
+
+const Buttons = styled.div`
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  padding: 50px 5%;
-  gap: 1rem;
-  transition: all 0.5s ease-in-out;
+  gap: 12px;
+  margin-top: 8px;
+`;
 
-  @media (max-width: 768px) {
+const Services = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+
+  a {
+    display: inline-flex;
     align-items: center;
-    text-align: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: ${({ theme }) => theme.radii.pill};
+    font-size: 14px;
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors.ink};
+    background: ${({ theme }) => theme.colors.paper};
+    transition: background-color 0.2s ease;
   }
-`;
-
-const Message = styled.p`
-  max-width: 420px;
-  font-size: 60px;
-  color: ${({ theme }) => theme.colors.primary};
-  filter: ${({ theme }) => theme.shadows.dropLgStrong};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1200px) {
-    font-size: 55px;
+  a:hover {
+    background: ${({ theme }) => theme.colors.primarySoft};
   }
-  @media (max-width: 1050px) {
-    font-size: 50px;
-  }
-  @media (max-width: 950px) {
-    font-size: 45px;
-  }
-  @media (max-width: 850px) {
-    font-size: 40px;
-  }
-  @media (max-width: 768px) {
-    font-size: 35px;
-  }
-`;
-
-const HomeButton = styled.button`
-  font-size: 20px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  background-color: ${({ theme }) => theme.colors.primary};
-  border-radius: 40px;
-  width: 180px;
-  min-width: 180px;
-  height: 50px;
-  filter: ${({ theme }) => theme.shadows.dropSm};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 150px;
-    min-width: 150px;
-    height: 45px;
-    font-size: 18px;
+  i {
+    color: ${({ theme }) => theme.colors.primary};
   }
 `;

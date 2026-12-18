@@ -1,153 +1,178 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import styled from "styled-components";
 import { homePage } from "@/app/data/pages";
-import { ContactPopup } from "@/app/components/ContactPopup";
+import { business } from "@/app/data/site";
+import { Counting } from "./Counting";
+import {
+  Container,
+  Eyebrow,
+  IconChip,
+  Lead,
+  Section,
+  SectionTitle,
+} from "@/app/components/ui";
 
 export const AboutUs = () => {
-  const [showContactPopup, setShowContactPopup] = useState(false);
-
   const sectionData = homePage.about;
 
   return (
-    <>
-      <DisplayWrapper>
-        <AboutUsImage src={sectionData.image} alt={sectionData.smallHeading} />
-        <ContentWrapper>
-          <InnerContentWrapper data-aos="zoom-in-up" data-aos-delay="1000">
-            <AboutUsHeading>{sectionData.smallHeading}</AboutUsHeading>
-            <Heading>{sectionData.heading}</Heading>
-            <Description>{sectionData.description}</Description>
-          </InnerContentWrapper>
-        </ContentWrapper>
-      </DisplayWrapper>
-      {showContactPopup && (
-        <ContactPopup
-          handleClose={() => {
-            setShowContactPopup(false);
-          }}
-        />
-      )}
-    </>
+    <Section $tone="deep" id="about">
+      <Container>
+        <Grid>
+          <Visual data-aos="fade-right">
+            <Photo>
+              <Image
+                src={sectionData.image}
+                alt={sectionData.imageAlt}
+                fill
+                sizes="(max-width: 960px) 100vw, 45vw"
+              />
+            </Photo>
+            <Since>
+              <span>Since</span>
+              <strong>{business.foundedYear}</strong>
+            </Since>
+          </Visual>
+
+          <Content>
+            <Eyebrow data-aos="fade-up">{sectionData.smallHeading}</Eyebrow>
+            <SectionTitle data-aos="fade-up">
+              {sectionData.heading}
+            </SectionTitle>
+            <Lead data-aos="fade-up">{sectionData.description}</Lead>
+            <Highlights>
+              {sectionData.highlights.map((item, index) => (
+                <li
+                  key={item.title}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 80}
+                >
+                  <IconChip $size={44}>
+                    <i className={`bi ${item.icon}`} aria-hidden="true" />
+                  </IconChip>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </Highlights>
+          </Content>
+        </Grid>
+
+        <Stats data-aos="fade-up">
+          <Counting />
+        </Stats>
+      </Container>
+    </Section>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  height: 90vh;
-  max-height: 500px;
-  display: flex;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
-  justify-content: center;
-  padding: 0px 5%;
+  gap: clamp(40px, 6vw, 80px);
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const Visual = styled.div`
   position: relative;
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
+`;
 
-  @media (max-width: 768px) {
-    flex-direction: column;
-    height: 100%;
-    max-height: unset;
+const Photo = styled.div`
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: ${({ theme }) => theme.radii.xl};
+  overflow: hidden;
+  box-shadow: ${({ theme }) => theme.shadows.lg};
+
+  img {
+    object-fit: cover;
+  }
+
+  @media (max-width: 960px) {
+    aspect-ratio: 3 / 2;
   }
 `;
 
-const AboutUsImage = styled(Image)`
-  width: 100%;
-  height: 100%;
-  border-radius: 40px;
-  object-fit: cover;
-  box-shadow: ${({ theme }) => theme.shadows.card};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    height: 700px;
-  }
-`;
-
-const ContentWrapper = styled.div`
+const Since = styled.div`
   position: absolute;
-  top: 20px;
-  right: calc(5% + 20px);
-  width: 50%;
-  height: calc(100% - 40px);
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: calc(100% - (10% + 30px));
-    height: fit-content;
-    top: unset;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-`;
-
-const InnerContentWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
+  right: -20px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 30px;
-  border-radius: 20px;
-  background: ${({ theme }) => theme.colors.primaryLightTranslucent};
-  box-shadow: ${({ theme }) => theme.shadows.glass};
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  border: 1px solid ${({ theme }) => theme.colors.glassBorder};
-  transition: all 0.5s ease-in-out;
+  padding: 20px 26px;
+  border-radius: ${({ theme }) => theme.radii.lg};
+  color: #fff;
+  background: ${({ theme }) => theme.colors.primary};
+  box-shadow: ${({ theme }) => theme.shadows.lg};
 
-  @media (max-width: 768px) {
-    gap: 1rem;
+  span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  strong {
+    font-family: var(--font-display), serif;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  @media (max-width: 960px) {
+    right: 16px;
+    bottom: 16px;
+    padding: 14px 18px;
+    strong {
+      font-size: 34px;
+    }
   }
 `;
 
-const AboutUsHeading = styled.p`
-  font-size: 20px;
-  color: ${({ theme }) => theme.colors.text};
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: all 0.5s ease-in-out;
+const Content = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+`;
 
-  @media (max-width: 1200px) {
-    font-size: 18px;
+const Highlights = styled.ul`
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 12px;
+
+  li {
+    display: flex;
+    gap: 14px;
   }
-  @media (max-width: 1024px) {
+  h3 {
+    font-family: var(--font-sans), sans-serif;
     font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
   }
-  @media (max-width: 376px) {
+  p {
+    margin-top: 4px;
     font-size: 14px;
+    line-height: 1.55;
+    color: ${({ theme }) => theme.colors.muted};
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const Heading = styled.h1`
-  color: ${({ theme }) => theme.colors.primary};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1024px) {
-    font-size: 30px;
-  }
-  @media (max-width: 376px) {
-    font-size: 25px;
-  }
-`;
-
-const Description = styled.p`
-  font-size: 20px;
-  letter-spacing: 1px;
-  color: ${({ theme }) => theme.colors.text};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1200px) {
-    font-size: 18px;
-  }
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-  @media (max-width: 376px) {
-    font-size: 14px;
-  }
+const Stats = styled.div`
+  margin-top: clamp(48px, 6vw, 72px);
 `;

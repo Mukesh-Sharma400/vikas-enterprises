@@ -2,126 +2,72 @@
 
 import CountUp from "react-countup";
 import styled from "styled-components";
-import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { stats } from "@/app/data/site";
 
+// Animated counters (years, projects, reviews, happy rate), counted up once
+// when they scroll into view.
 export const Counting = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const { ref, inView } = useInView({
-    threshold: 0.5,
-  });
-  // Start at 0 on both server and client to avoid a hydration mismatch;
-  // the real width is read after mount.
-  const [screenWidth, setScreenWidth] = useState(0);
-
-  useEffect(() => {
-    if (inView) {
-      setIsVisible(true);
-    }
-  }, [inView]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenWidth(window.innerWidth);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
+  const { ref, inView } = useInView({ threshold: 0.4, triggerOnce: true });
 
   return (
-    <DisplayWrapper ref={ref}>
-      {stats.map(({ value, suffix, label }, index) => (
-        <React.Fragment key={index}>
-          {index > 0 && <Divider className={index === 2 ? "middle" : ""} />}
-          <ContentWrapper>
-            <CountValue
-              data-aos={
-                screenWidth >= 600
-                  ? "fade-up"
-                  : index % 2 === 0
-                    ? "fade-left"
-                    : "fade-right"
-              }
-            >
-              {isVisible ? <CountUp start={0} end={value} duration={5} /> : "0"}
-              {suffix}
-            </CountValue>
-            <Label>
-              {label[0]}
-              <br />
-              {label[1]}
-            </Label>
-          </ContentWrapper>
-        </React.Fragment>
+    <Grid ref={ref}>
+      {stats.map(({ value, suffix, label }) => (
+        <Stat key={label.join(" ")}>
+          <Value>
+            {inView ? <CountUp start={0} end={value} duration={2.5} /> : 0}
+            {suffix}
+          </Value>
+          <Label>{label.join(" ")}</Label>
+        </Stat>
       ))}
-    </DisplayWrapper>
+    </Grid>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 50px 0;
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: ${({ theme }) => theme.radii.lg};
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  overflow: hidden;
 
-  @media (max-width: 500px) {
-    flex-wrap: wrap;
-    margin: 0 auto;
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
   }
 `;
 
-const Divider = styled.div`
-  width: 2px;
-  height: 100px;
-  background-color: ${({ theme }) => theme.colors.muted};
-  transition: all 0.5s ease-in-out;
+const Stat = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(18px, 3vw, 28px);
+  border-right: 1px solid ${({ theme }) => theme.colors.line};
 
-  @media (max-width: 500px) {
-    &.middle {
-      width: 90%;
-      height: 2px;
+  &:last-child {
+    border-right: none;
+  }
+
+  @media (max-width: 640px) {
+    &:nth-child(2) {
+      border-right: none;
+    }
+    &:nth-child(-n + 2) {
+      border-bottom: 1px solid ${({ theme }) => theme.colors.line};
     }
   }
 `;
 
-const ContentWrapper = styled.div`
-  width: 130px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 500px) {
-    height: 150px;
-    height: 150px;
-  }
-`;
-
-const CountValue = styled.p`
-  font-size: 40px;
-  color: ${({ theme }) => theme.colors.text};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 550px) {
-    font-size: 35px;
-  }
+const Value = styled.p`
+  font-family: var(--font-display), serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  color: ${({ theme }) => theme.colors.ink};
+  font-variant-numeric: tabular-nums;
 `;
 
 const Label = styled.p`
-  font-size: 20px;
-  color: ${({ theme }) => theme.colors.primary};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 550px) {
-    font-size: 18px;
-  }
+  font-size: 14px;
+  color: ${({ theme }) => theme.colors.muted};
 `;

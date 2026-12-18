@@ -1,233 +1,236 @@
 "use client";
 
 import Image from "next/image";
-import Slider from "react-slick";
-import styled from "styled-components";
+import Link from "next/link";
+import styled, { css } from "styled-components";
 import { homePage } from "@/app/data/pages";
 import { services } from "@/app/data/site";
+import { useContact } from "@/app/components/ContactProvider";
+import {
+  ButtonLink,
+  Container,
+  Eyebrow,
+  IconChip,
+  Lead,
+  Section,
+  SectionHeader,
+  SectionTitle,
+} from "@/app/components/ui";
+
+// Featured services (large cards) first, then the rest in their usual order
+const orderedServices = [
+  ...services.filter((service) => service.featured),
+  ...services.filter((service) => !service.featured),
+];
 
 export const Services = () => {
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    centerMode: true,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    autoplay: true,
-    pauseOnHover: true,
-    nextArrow: <StyledNextArrow />,
-    prevArrow: <StyledPrevArrow />,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          arrows: false,
-        },
-      },
-    ],
-  };
-
+  const { openContact } = useContact();
   const sectionData = homePage.services;
 
   return (
-    <DisplayWrapper>
-      <SectionHeader data-aos="fade-up">
-        <ServicesHeading>{sectionData.smallHeading}</ServicesHeading>
-        <Heading>{sectionData.heading}</Heading>
-        <Description>{sectionData.description}</Description>
-      </SectionHeader>
-      <ServicesSlider {...settings}>
-        {services.map((service, index) => (
-          <ServiceSlideWrapper key={index}>
-            <ServiceSlide>
-              <SlideTitle>{service.name}</SlideTitle>
-              <SlideImageWrapper>
-                <SlideImage src={service.image} alt={service.name} />
-              </SlideImageWrapper>
-            </ServiceSlide>
-          </ServiceSlideWrapper>
-        ))}
-      </ServicesSlider>
-    </DisplayWrapper>
+    <Section id="services">
+      <Container>
+        <SectionHeader $split data-aos="fade-up">
+          <Eyebrow>{sectionData.smallHeading}</Eyebrow>
+          <SectionTitle>{sectionData.heading}</SectionTitle>
+          <Lead>{sectionData.description}</Lead>
+        </SectionHeader>
+
+        <Grid>
+          {orderedServices.map((service, index) => (
+            <Card
+              key={service.slug}
+              $featured={service.featured}
+              data-aos="fade-up"
+              data-aos-delay={(index % 4) * 60}
+            >
+              <Media>
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  sizes={
+                    service.featured
+                      ? "(max-width: 640px) 100vw, (max-width: 1100px) 100vw, 50vw"
+                      : "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                  }
+                />
+                <Number aria-hidden="true">
+                  {String(services.indexOf(service) + 1).padStart(2, "0")}
+                </Number>
+              </Media>
+              <Body>
+                <TitleRow>
+                  <IconChip $size={42}>
+                    <i className={`bi ${service.icon}`} aria-hidden="true" />
+                  </IconChip>
+                  <h3>
+                    <Link href={`/services#${service.slug}`}>
+                      {service.name}
+                    </Link>
+                  </h3>
+                </TitleRow>
+                <p>{service.description}</p>
+                <Enquire
+                  type="button"
+                  onClick={() => openContact(service.name)}
+                  aria-label={`Get a quote for ${service.name}`}
+                >
+                  Get a quote{" "}
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Enquire>
+              </Body>
+            </Card>
+          ))}
+        </Grid>
+
+        <Footer data-aos="fade-up">
+          <ButtonLink href="/services" $variant="ghost">
+            Explore all services{" "}
+            <i className="bi bi-arrow-right" aria-hidden="true" />
+          </ButtonLink>
+        </Footer>
+      </Container>
+    </Section>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  margin-top: 50px;
-  padding-bottom: 50px;
-  border-radius: 40px;
-  background-color: ${({ theme }) => theme.colors.primary};
-  transition: all 0.5s ease-in-out;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-const SectionHeader = styled.div`
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 50px 0;
+const Media = styled.div`
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: ${({ theme }) => theme.colors.paperDeep};
+
+  img {
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+`;
+
+const Number = styled.span`
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: ${({ theme }) => theme.radii.pill};
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: ${({ theme }) => theme.colors.ink};
+  background: rgba(255, 255, 255, 0.9);
+`;
+
+const Card = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  transition: all 0.5s ease-in-out;
+  gap: 4px;
+  padding: 10px;
+  border-radius: ${({ theme }) => theme.radii.lg};
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 
-  @media (max-width: 1024px) {
-    max-width: 750px;
-  }
-  @media (max-width: 850px) {
-    max-width: 90%;
-  }
-  @media (max-width: 768px) {
-    max-width: 85%;
-  }
-`;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: ${({ theme }) => theme.shadows.md};
+    border-color: transparent;
 
-const ServicesHeading = styled.p`
-  font-size: 20px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Heading = styled.h1`
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1024px) {
-    font-size: 30px;
-  }
-  @media (max-width: 376px) {
-    font-size: 25px;
-  }
-`;
-
-const Description = styled.p`
-  font-size: 20px;
-  letter-spacing: 1px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-  @media (max-width: 376px) {
-    font-size: 14px;
-  }
-`;
-
-const ServicesSlider = styled(Slider)`
-  width: 85%;
-  margin: 0 auto;
-  transition: all 0.5s ease-in-out;
-
-  & > .slick-list {
-    & > .slick-track {
-      & > .slick-center {
-        padding: 0px !important;
-        transition: all 0.5s ease-in-out;
-      }
-      & > .slick-slide {
-        padding: 30px;
-        transition: all 0.5s ease-in-out;
-      }
+    ${Media} img {
+      transform: scale(1.06);
     }
   }
+
+  ${({ $featured }) =>
+    $featured &&
+    css`
+      grid-column: span 2;
+
+      ${Media} {
+        height: 280px;
+      }
+
+      @media (max-width: 640px) {
+        grid-column: auto;
+        ${Media} {
+          height: 220px;
+        }
+      }
+    `}
 `;
 
-const ServiceSlideWrapper = styled.div`
-  transition: all 0.5s ease-in-out;
-`;
+const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 14px 10px 10px;
 
-const ServiceSlide = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 10px;
-  border-radius: 20px;
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  filter: ${({ theme }) => theme.shadows.dropLg};
-  transition: all 0.5s ease-in-out;
-`;
-
-const SlideImageWrapper = styled.div`
-  width: 100%;
-  height: auto;
-  border-radius: 15px;
-  overflow: hidden;
-  transition: all 0.5s ease-in-out;
-`;
-
-const SlideImage = styled(Image)`
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  transition: all 0.5s ease-in-out;
-
-  &:hover {
-    transform: scale(1.1);
+  p {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.6;
+    color: ${({ theme }) => theme.colors.muted};
   }
 `;
 
-const SlideTitle = styled.p`
-  text-align: center;
-  font-size: 23px;
-  color: ${({ theme }) => theme.colors.text};
-  padding-bottom: 10px;
-  transition: all 0.5s ease-in-out;
+const TitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
 
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  h3 {
+    font-size: 22px;
   }
-  @media (max-width: 670px) {
-    font-size: 18px;
-  }
-  @media (max-width: 500px) {
-    font-size: 16px;
-  }
-  @media (max-width: 376px) {
-    font-size: 14px;
-  }
-  @media (max-width: 321px) {
-    font-size: 12px;
+
+  /* Whole card is clickable through the title link */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 `;
 
-const StyledArrowButton = styled.button`
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 50px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  background-color: transparent;
-  filter: ${({ theme }) => theme.shadows.dropLg};
-  border: none;
-  cursor: pointer;
+const Enquire = styled.button`
+  position: relative;
   z-index: 1;
-  transition: all 0.3s ease-in-out;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.primary};
 
-  &:hover {
-    transform: translateY(-50%) scale(1.1);
+  i {
+    transition: transform 0.2s ease;
   }
-
-  &.next {
-    right: -50px;
-  }
-
-  &.prev {
-    left: -50px;
+  &:hover i {
+    transform: translateX(4px);
   }
 `;
 
-const StyledNextArrow = ({ onClick }) => (
-  <StyledArrowButton className="next" onClick={onClick}>
-    <i className="bi bi-caret-right-fill"></i>
-  </StyledArrowButton>
-);
-
-const StyledPrevArrow = ({ onClick }) => (
-  <StyledArrowButton className="prev" onClick={onClick}>
-    <i className="bi bi-caret-left-fill"></i>
-  </StyledArrowButton>
-);
+const Footer = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+`;

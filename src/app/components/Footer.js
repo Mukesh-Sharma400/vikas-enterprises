@@ -1,8 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
 import styled from "styled-components";
-import { ContactPopup } from "./ContactPopup";
 import {
   business,
   contactLinks,
@@ -12,379 +12,261 @@ import {
   socialLinks,
 } from "@/app/data/site";
 import { footer } from "@/app/data/pages";
+import { Container } from "./ui";
 
 export const Footer = () => {
-  const [firstWord, ...otherWords] = business.name.split(" ");
   const currentYear = new Date().getFullYear();
-  const [showContactPopup, setShowContactPopup] = useState(false);
 
   return (
-    <DisplayWrapper>
-      <ColumnsWrapper>
-        <ContactColumn>
-          <ContactSentence>{footer.contactHeading}</ContactSentence>
-          <ContactBtn
-            data-aos="fade-right"
-            onClick={() => setShowContactPopup(true)}
-          >
-            Contact Now
-          </ContactBtn>
-        </ContactColumn>
-        <ServicesColumn>
-          <SectionHeading>{footer.servicesHeading}</SectionHeading>
-          <ServicesWrapper>
-            {services.map((service, index) => (
-              <Service key={index} data-aos="fade-up">
-                <i className="bi bi-check-circle"></i> {service.name}
-              </Service>
-            ))}
-          </ServicesWrapper>
-        </ServicesColumn>
-        <PagesColumn>
-          <SectionHeading>{footer.pagesHeading}</SectionHeading>
-          <PagesWrapper>
-            {routes.map((page, index) => (
-              <Page key={index} href={page.path} data-aos="fade-up">
-                {page.label}
-              </Page>
-            ))}
-          </PagesWrapper>
-        </PagesColumn>
-      </ColumnsWrapper>
-      <ColumnsWrapper>
-        <NameColumn>
-          <LogoNameWrapper href="/">
-            <Logo src={business.logo} alt={business.name} />
-            <Name data-aos="fade-right">
-              {firstWord}
-              <br />
-              {otherWords.join(" ")}
-            </Name>
-          </LogoNameWrapper>
-          <Description>{business.description}</Description>
-        </NameColumn>
-        <AddressColumn>
-          <SocialLinksWrapper>
-            {contactLinks.map((link, index) => (
-              <SocialLink
-                key={index}
-                href={link.href}
-                target="_blank"
-                data-aos="fade-up"
-              >
-                <SocialIcon
-                  className={link.className}
+    <Wrapper>
+      <Container>
+        <Top>
+          <BrandColumn>
+            <Brand href="/">
+              <Image src={business.logo} alt="" width={56} height={56} />
+              <span>{business.name}</span>
+            </Brand>
+            <Description>{business.description}</Description>
+            <Socials>
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={link.label}
-                />
-                {link.text}
-              </SocialLink>
-            ))}
-          </SocialLinksWrapper>
-        </AddressColumn>
-        <SocialColumn>
-          <SocialLinksWrapper>
-            {socialLinks.map((link, index) => (
-              <SocialLink
-                key={index}
-                href={link.href}
-                target="_blank"
-                data-aos="fade-up"
-              >
-                <SocialIcon
-                  className={link.className}
-                  aria-label={link.label}
-                />
-                {link.label}
-              </SocialLink>
-            ))}
-          </SocialLinksWrapper>
-        </SocialColumn>
-      </ColumnsWrapper>
-      <BottomWrapper>
-        <LeftSide>
+                  title={link.label}
+                >
+                  <i className={link.className} aria-hidden="true" />
+                </a>
+              ))}
+            </Socials>
+          </BrandColumn>
+
+          <Column>
+            <Heading>{footer.servicesHeading}</Heading>
+            <ServiceList>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services#${service.slug}`}>{service.name}</Link>
+                </li>
+              ))}
+            </ServiceList>
+          </Column>
+
+          <Column>
+            <Heading>{footer.pagesHeading}</Heading>
+            <List>
+              {routes.map((route) => (
+                <li key={route.path}>
+                  <Link href={route.path}>{route.label}</Link>
+                </li>
+              ))}
+            </List>
+          </Column>
+
+          <Column>
+            <Heading>{footer.contactHeading}</Heading>
+            <ContactList>
+              {contactLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                  >
+                    <i className={link.className} aria-hidden="true" />
+                    <span>
+                      <small>{link.label}</small>
+                      {link.text}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ContactList>
+          </Column>
+        </Top>
+
+        <Bottom>
           <p>
-            © {currentYear} <span>{business.name}</span>. All rights reserved.
+            © {currentYear} {business.name}. All rights reserved.
           </p>
-        </LeftSide>
-        <RightSide>
           <p>
-            Designed and Developed by{" "}
-            <a href={developer.url} target="_blank">
+            Designed and developed by{" "}
+            <a href={developer.url} target="_blank" rel="noopener">
               {developer.name}
             </a>
           </p>
-        </RightSide>
-      </BottomWrapper>
-      {showContactPopup && (
-        <ContactPopup handleClose={() => setShowContactPopup(false)} />
-      )}
-    </DisplayWrapper>
+        </Bottom>
+      </Container>
+    </Wrapper>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-  padding: 50px 5%;
-  border-radius: 40px 40px 0 0;
-  background-color: ${({ theme }) => theme.colors.primary};
-  transition: all 0.5s ease-in-out;
-`;
-
-const ColumnsWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  gap: 100px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 1024px) {
-    gap: 40px;
-  }
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-    gap: 30px;
-  }
-`;
-
-const SectionHeading = styled.p`
-  font-size: 25px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  margin-bottom: 10px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const ContactColumn = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
-`;
-
-const ContactSentence = styled.p`
-  font-size: 36px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
-`;
-
-const ContactBtn = styled.button`
-  font-size: 20px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.primary};
-  background-color: ${({ theme }) => theme.colors.primaryLight};
-  filter: ${({ theme }) => theme.shadows.dropLg};
-  border-radius: 40px;
-  width: 220px;
-  height: 50px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const ServicesColumn = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const ServicesWrapper = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Service = styled.div`
-  width: 50%;
+const Wrapper = styled.footer`
+  padding-top: clamp(56px, 8vw, 88px);
+  color: ${({ theme }) => theme.colors.onDarkMuted};
+  background: ${({ theme }) => theme.colors.ink};
   font-size: 15px;
-  display: flex;
-  gap: 5px;
-  padding: 10px 0px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
-`;
 
-const PagesColumn = styled.div`
-  width: 40%;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 100%;
+  a {
+    transition: color 0.2s ease;
+  }
+  a:hover {
+    color: ${({ theme }) => theme.colors.onDark};
   }
 `;
 
-const PagesWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  transition: all 0.5s ease-in-out;
-`;
+const Top = styled.div`
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 0.6fr 1.5fr;
+  gap: 48px;
+  padding-bottom: 48px;
 
-const Page = styled(Link)`
-  width: 100%;
-  font-size: 15px;
-  display: flex;
-  gap: 5px;
-  padding: 10px 0px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  text-decoration: none;
-  transition: all 0.5s ease-in-out;
-
-  &:hover {
-    font-weight: 500;
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 `;
 
-const NameColumn = styled.div`
-  width: 40%;
+const BrandColumn = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
+  gap: 20px;
 `;
 
-const LogoNameWrapper = styled(Link)`
+const Brand = styled(Link)`
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  transition: all 0.5s ease-in-out;
-`;
+  gap: 14px;
 
-const Logo = styled(Image)`
-  width: auto;
-  height: 70px;
-  transition: all 0.5s ease-in-out;
-`;
+  img {
+    border-radius: 50%;
+  }
 
-const Name = styled.p`
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 33px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
+  span {
+    font-family: var(--font-display), serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors.onDark};
+  }
 `;
 
 const Description = styled.p`
-  font-size: 15px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
+  max-width: 42ch;
+  line-height: 1.7;
 `;
 
-const AddressColumn = styled.div`
-  width: 31%;
+const Socials = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: start;
+  flex-wrap: wrap;
   gap: 10px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
-`;
-
-const SocialColumn = styled.div`
-  width: 29%;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
-`;
-
-const SocialLinksWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const SocialLink = styled(Link)`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-size: 15px;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  transition: all 0.5s ease-in-out;
-
-  &:hover {
-    font-weight: 500;
-  }
-`;
-
-const SocialIcon = styled.i`
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 18px;
-  border-radius: 50%;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  background-color: ${({ theme }) => theme.colors.whiteTranslucent};
-  transition: all 0.5s ease-in-out;
-`;
-
-const BottomWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: ${({ theme }) => theme.colors.primaryLight};
-  font-size: 15px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 750px) {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
-`;
-
-const LeftSide = styled.div`
-  transition: all 0.5s ease-in-out;
-
-  span {
-    font-weight: 600;
-  }
-`;
-
-const RightSide = styled.div`
-  transition: all 0.5s ease-in-out;
 
   a {
-    color: ${({ theme }) => theme.colors.primaryLight};
-    text-decoration: none;
-    transition: all 0.5s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 17px;
+    color: ${({ theme }) => theme.colors.onDark};
+    border: 1px solid ${({ theme }) => theme.colors.lineDark};
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  a:hover {
+    background: ${({ theme }) => theme.colors.primary};
+    border-color: ${({ theme }) => theme.colors.primary};
+  }
+`;
 
+const Column = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+`;
+
+const Heading = styled.h3`
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.onDark};
+`;
+
+const List = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+`;
+
+const ServiceList = styled(List)`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+
+  @media (max-width: 380px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const ContactList = styled(List)`
+  gap: 16px;
+
+  a {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  i {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: ${({ theme }) => theme.colors.primaryBright};
+    background: rgba(32, 124, 242, 0.12);
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+    color: ${({ theme }) => theme.colors.onDark};
+  }
+
+  small {
+    font-size: 12px;
+    color: ${({ theme }) => theme.colors.onDarkMuted};
+  }
+`;
+
+const Bottom = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0 32px;
+  border-top: 1px solid ${({ theme }) => theme.colors.lineDark};
+  font-size: 14px;
+
+  a {
     font-weight: 600;
-    &:hover {
-      cursor: pointer;
-      color: ${({ theme }) => theme.colors.text};
-    }
+    color: ${({ theme }) => theme.colors.onDark};
+  }
+  a:hover {
+    color: ${({ theme }) => theme.colors.primaryBright};
   }
 `;
