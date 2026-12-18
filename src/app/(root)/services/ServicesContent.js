@@ -1,55 +1,40 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import styled, { css } from "styled-components";
 import { servicesPage } from "@/app/data/pages";
 import { services } from "@/app/data/site";
 import { BaseLayout } from "@/app/components/BaseLayout";
+import { PageHeader } from "@/app/components/PageHeader";
 import { useContact } from "@/app/components/ContactProvider";
 import { Process } from "@/app/sections/Process";
 import { CallToAction } from "@/app/sections/CallToAction";
-import {
-  Button,
-  Container,
-  IconChip,
-  Lead,
-  Section,
-} from "@/app/components/ui";
-import heroBackground from "#/hero-background.webp";
+import { Button, Container, IconChip, Section } from "@/app/components/ui";
 
 export function ServicesContent() {
   const { openContact } = useContact();
 
   return (
     <BaseLayout>
-      <PageHeader>
-        <HeaderImage src={heroBackground} alt="" fill priority sizes="100vw" />
-        <Container>
-          <Breadcrumb aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <i className="bi bi-chevron-right" aria-hidden="true" />
-            <span aria-current="page">Services</span>
-          </Breadcrumb>
-          <Title data-aos="fade-up">{servicesPage.heading}</Title>
-          <Lead $onDark data-aos="fade-up" data-aos-delay="80">
-            {servicesPage.description}
-          </Lead>
-          <JumpLinks
-            aria-label="Jump to a service"
-            data-aos="fade-up"
-            data-aos-delay="160"
-          >
-            {services.map((service) => (
-              <li key={service.slug}>
-                <a href={`#${service.slug}`}>
-                  <i className={`bi ${service.icon}`} aria-hidden="true" />
-                  {service.name}
-                </a>
-              </li>
-            ))}
-          </JumpLinks>
-        </Container>
+      <PageHeader
+        title={servicesPage.heading}
+        breadcrumb={servicesPage.title}
+        description={servicesPage.description}
+      >
+        <JumpLinks
+          aria-label="Jump to a service"
+          data-aos="fade-up"
+          data-aos-delay="160"
+        >
+          {services.map((service) => (
+            <li key={service.slug}>
+              <a href={`#${service.slug}`}>
+                <i className={`bi ${service.icon}`} aria-hidden="true" />
+                {service.name}
+              </a>
+            </li>
+          ))}
+        </JumpLinks>
       </PageHeader>
 
       <Section>
@@ -107,64 +92,6 @@ export function ServicesContent() {
     </BaseLayout>
   );
 }
-
-const PageHeader = styled.section`
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 88px);
-  color: ${({ theme }) => theme.colors.onDark};
-  background: ${({ theme }) => theme.colors.ink};
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(
-        60% 90% at 100% 0%,
-        rgba(32, 124, 242, 0.45),
-        transparent 60%
-      ),
-      linear-gradient(180deg, rgba(13, 27, 46, 0.82), rgba(13, 27, 46, 0.96));
-  }
-
-  ${Lead} {
-    max-width: 62ch;
-  }
-`;
-
-const HeaderImage = styled(Image)`
-  z-index: -2;
-  object-fit: cover;
-  object-position: center 70%;
-`;
-
-const Breadcrumb = styled.nav`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  font-size: 14px;
-  color: ${({ theme }) => theme.colors.onDarkMuted};
-
-  i {
-    font-size: 10px;
-  }
-  a:hover {
-    color: ${({ theme }) => theme.colors.onDark};
-  }
-  span {
-    color: ${({ theme }) => theme.colors.onDark};
-  }
-`;
-
-const Title = styled.h1`
-  margin-bottom: 18px;
-  font-size: clamp(44px, 7vw, 80px);
-  color: ${({ theme }) => theme.colors.onDark};
-`;
 
 const JumpLinks = styled.ul`
   list-style: none;

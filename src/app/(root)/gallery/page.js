@@ -1,6 +1,5 @@
 import { galleryPage } from "@/app/data/pages";
-import { BaseLayout } from "@/app/components/BaseLayout";
-import { WorkInProgress } from "@/app/sections/WorkInProgress";
+import { GalleryContent } from "./GalleryContent";
 
 export const metadata = {
   title: galleryPage.title,
@@ -9,9 +8,5 @@ export const metadata = {
 };
 
 export default function Gallery() {
-  return (
-    <BaseLayout>
-      <WorkInProgress />
-    </BaseLayout>
-  );
+  return <GalleryContent />;
 }

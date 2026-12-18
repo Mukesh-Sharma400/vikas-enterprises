@@ -1,6 +1,5 @@
 import { aboutUsPage } from "@/app/data/pages";
-import { BaseLayout } from "@/app/components/BaseLayout";
-import { WorkInProgress } from "@/app/sections/WorkInProgress";
+import { AboutUsContent } from "./AboutUsContent";
 
 export const metadata = {
   title: aboutUsPage.title,
@@ -9,9 +8,5 @@ export const metadata = {
 };
 
 export default function AboutUs() {
-  return (
-    <BaseLayout>
-      <WorkInProgress />
-    </BaseLayout>
-  );
+  return <AboutUsContent />;
 }
